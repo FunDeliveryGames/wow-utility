@@ -1,6 +1,6 @@
 local addonName, AddonTbl = ...
 
----@type SettingsCore
+---@class SettingsCore
 local SettingsCore = AddonTbl.SettingsCore
 ---@type SettingsCorePrivate
 local private = SettingsCore.Private
@@ -16,7 +16,7 @@ local private = SettingsCore.Private
 ---@field url string
 ---@field tooltip string
 
---- Sections left out are not created.
+--- Sections that are left out or empty (`""`, `list = {}`) are not created, and the next section takes their place.
 ---@class (exact) SettingsCoreRootPageConfig
 ---@field title string
 ---@field categoryName string? Name in the Options list. Default: `title`.
@@ -29,8 +29,15 @@ local private = SettingsCore.Private
 ---@class SettingsCoreRootFrame : Frame
 ---@field TitlePanel Frame
 ---@field SlashCommands Frame?
----@field Translators Frame?
----@field Links Frame?
+---@field Translators SettingsCoreLayoutFrame?
+---@field Links SettingsCoreLayoutFrame?
+
+--- Frame of a Blizzard layout template.
+---@class SettingsCoreLayoutFrame : Frame
+---@field Layout fun(self: SettingsCoreLayoutFrame)
+
+---@class SettingsCoreLinkButton : Button
+---@field layoutIndex number
 --#endregion
 
 --#region Constants
@@ -143,7 +150,7 @@ end
 
 ---@param frame SettingsCoreRootFrame
 ---@param config {title: string, list: SettingsCoreTranslator[]}
----@return Frame
+---@return SettingsCoreLayoutFrame
 local function CreateTranslators(frame, config)
     local section = CreateFrame("Frame", nil, frame, "VerticalLayoutFrame")
     section.maximumWidth = 1000
@@ -174,7 +181,7 @@ end
 
 ---@param parent Frame
 ---@param link SettingsCoreLink
----@return Button
+---@return SettingsCoreLinkButton
 local function CreateLinkButton(parent, link)
     local button = CreateFrame("Button", nil, parent, "MagicButtonTemplate")
     button.align = "center"
@@ -199,7 +206,7 @@ end
 
 ---@param frame SettingsCoreRootFrame
 ---@param config SettingsCoreRootPageConfig
----@return Frame
+---@return SettingsCoreLayoutFrame
 local function CreateLinks(frame, config)
     RegisterLinkPopup(config.links.popupText)
 
@@ -225,6 +232,12 @@ local function CreateLinks(frame, config)
 end
 --#endregion
 
+---@param section {list: table[]}?
+---@return boolean
+local function HasItems(section)
+    return section ~= nil and section.list ~= nil and #section.list > 0
+end
+
 --- Create the addon's main page in Options. Call once, before adding other pages.
 ---@param config SettingsCoreRootPageConfig
 ---@return SettingsCorePage
@@ -238,19 +251,19 @@ function SettingsCore:CreateRootPage(config)
     frame.TitlePanel = CreateTitlePanel(frame, config.title)
     local previous = frame.TitlePanel
 
-    if config.slashCommands then
+    if config.slashCommands and config.slashCommands ~= "" then
         frame.SlashCommands = CreateSlashCommands(frame, config.slashCommands)
         PlaceBelow(frame.SlashCommands, previous)
         previous = frame.SlashCommands
     end
 
-    if config.translators then
+    if HasItems(config.translators) then
         frame.Translators = CreateTranslators(frame, config.translators)
         PlaceBelow(frame.Translators, previous)
         frame.Translators:Layout()
     end
 
-    if config.links then
+    if HasItems(config.links) then
         frame.Links = CreateLinks(frame, config)
         frame.Links:Layout()
     end

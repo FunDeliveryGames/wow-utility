@@ -1,6 +1,6 @@
 local _, AddonTbl = ...
 
----@type SettingsCore
+---@class SettingsCore
 local SettingsCore = AddonTbl.SettingsCore
 ---@type SettingsCorePrivate
 local private = SettingsCore.Private

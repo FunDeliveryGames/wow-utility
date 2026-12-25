@@ -28,6 +28,8 @@ local addonName, AddonTbl = ...
 ---@field scopes table<string, SettingsCoreScope> Scope of every key.
 ---@field settings table<string, table> Blizzard setting objects of the keys displayed in Options.
 ---@field rootCategory table?
+---@field Broadcast fun(key: string, value: any)
+---@field PageMixin SettingsCorePage Set in `Rows.lua`.
 --#endregion
 
 local private = {

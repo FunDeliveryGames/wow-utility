@@ -5,6 +5,7 @@ Components shared between Fun Delivery Games addons for World of Warcraft.
 | Component | Purpose |
 |---|---|
 | [SettingsCore](Source/SettingsCore) | Saved variables and Blizzard Options integration |
+| [Flags](Images/Flags) | Language flags, e.g. for the translators on the root page. Texture path: `Interface\AddOns\<Addon>\Libs\wow-utility\Images\Flags\lang_flag_<language>` |
 
 ## Use in an addon
 

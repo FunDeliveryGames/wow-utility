@@ -78,7 +78,7 @@ It is not a library: no LibStub and no globals. Each addon gets a private copy t
 
 | Member | Purpose |
 |---|---|
-| `CreateRootPage(config)` | Main page: title and version, then `slashCommands`, `translators` and `links`. Sections left out are not created. `onLinkButton(button)` and `onCreated(frame)` allow custom touches. |
+| `CreateRootPage(config)` | Main page: title and version, then `slashCommands`, `translators` and `links`. Sections that are left out or empty (`""`, `list = {}`) are not created, title included, and the next section takes their place. `onLinkButton(button)` and `onCreated(frame)` allow custom touches. |
 | `AddOptionsPage(build)` / `AddPage(name, build)` | Page with setting rows. |
 | `AddCanvasPage(name, frame)` | Page with the addon's own frame. |
 | `Open(page?)` / `IsPageShown(page)` | Pages are the objects returned above. |
