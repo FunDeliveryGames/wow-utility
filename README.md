@@ -1,0 +1,21 @@
+# wow-utility
+
+Components shared between Fun Delivery Games addons for World of Warcraft.
+
+| Component | Purpose |
+|---|---|
+| [SettingsCore](Source/SettingsCore) | Saved variables and Blizzard Options integration |
+
+## Use in an addon
+
+Add the repository as a submodule, then load only the components you need from the TOC:
+
+```
+git submodule add https://github.com/FunDeliveryGames/wow-utility.git Libs/wow-utility
+```
+
+- **Clone** an addon with its submodules: `git clone --recurse-submodules <url>`. In an existing clone: `git submodule update --init`.
+- **Update** an addon to the latest version: `git submodule update --remote Libs/wow-utility`, then commit the new pointer in the addon.
+- **Change** a component: commit and push it here first, then update the addons. An addon must never point to a commit that isn't pushed.
+
+Exclude `.git` (a file in submodules) and `.gitmodules` from the addon's package.
