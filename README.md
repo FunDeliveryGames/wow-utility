@@ -10,6 +10,7 @@ Components shared between Fun Delivery Games addons for World of Warcraft.
 | [ActionWidget](Source/ActionWidget) | Game entity icon with its native tooltip, a label and an optional click action |
 | [ScrollHelper](Source/ScrollHelper) | Scrolling setups missing from Blizzard's `ScrollUtil`, e.g. a horizontal `ScrollFrame` |
 | [WaypointTracker](Source/WaypointTracker) | Waypoints to POIs and coordinates through SuperTrack, TomTom or MapPinEnhanced |
+| [SharedAnnotations](Source/.annotations/SharedAnnotations.lua) | LuaLS annotations of Blizzard templates, mixins and tables, plus common utility types. Editor only: never load it from the TOC. Packagers skip it because its folder starts with a dot |
 | [Flags](Images/Flags) | Language flags, e.g. for the translators on the root page. Texture path: `Interface\AddOns\<Addon>\Libs\wow-utility\Images\Flags\lang_flag_<language>` |
 
 ## Use in an addon
