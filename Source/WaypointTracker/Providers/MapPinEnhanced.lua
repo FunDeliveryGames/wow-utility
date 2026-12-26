@@ -35,12 +35,14 @@ local Provider = {
 }
 
 --- The addon's group. Registered every time: that returns the existing group, or a new one if the player deleted it.
+--- An existing group keeps its icon: MapPinEnhanced uses `icon` only for a new group, and the player can change it.
 ---@return table group
 local function GetGroup()
     return MapPinEnhanced.RegisterGroup({
         groupID = GROUP_ID,
         source = addonName,
-        name = WaypointTracker:GetTitle()
+        name = WaypointTracker:GetTitle(),
+        icon = WaypointTracker:GetIcon()
     })
 end
 

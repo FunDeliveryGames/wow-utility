@@ -21,6 +21,7 @@ It is not a library: no LibStub and no globals. Each addon gets a private copy t
     ```lua
     WaypointTracker:Init({
         title = "My Addon",                       -- Shown by the providers. At most 32 characters.
+        icon = "interface/icons/my_icon",         -- Optional texture path or file ID. Used for a new MapPinEnhanced group.
         provider = savedProvider,                 -- A WaypointTracker.Provider value. Default: SuperTrack.
         changeEvent = "MyAddon.WaypointChanged",  -- Optional EventRegistry event.
         log = function(message) print(message) end -- Optional debug output.

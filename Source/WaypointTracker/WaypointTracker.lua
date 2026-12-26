@@ -49,6 +49,7 @@ local LOG_PREFIX = "[WaypointTracker] "
 --- Injected by the host addon on `Init`.
 ---@class WaypointTrackerOptions
 ---@field title string Name of the addon shown by the providers. At most 32 characters.
+---@field icon string|number? Icon of the addon (texture path or file ID), for the providers which support one.
 ---@field provider WaypointProviderId? Default: SuperTrack.
 ---@field changeEvent string? `EventRegistry` event triggered when a waypoint may have changed. No payload.
 ---@field log fun(message: string)? Debug output. Messages are already formatted. Default: none.
@@ -61,6 +62,7 @@ local LOG_PREFIX = "[WaypointTracker] "
 ---@field watched table<WaypointProviderId, boolean> Providers with `Watch` already called.
 ---@field selected WaypointProvider?
 ---@field title string
+---@field icon string|number?
 ---@field changeEvent string?
 ---@field log fun(message: string)?
 local private = {
@@ -68,6 +70,7 @@ local private = {
     watched = {},
     selected = nil,
     title = "",
+    icon = nil,
     changeEvent = nil,
     log = nil
 }
@@ -196,6 +199,7 @@ function WaypointTracker:Init(options)
         "WaypointTracker:Init: `options.title` must be a string")
 
     private.title = options.title
+    private.icon = options.icon
     private.changeEvent = options.changeEvent
     private.log = type(options.log) == "function" and options.log or nil
 
@@ -281,5 +285,12 @@ end
 ---@return string
 function WaypointTracker:GetTitle()
     return private.title
+end
+
+--- Icon of the host addon.
+---@param self WaypointTracker
+---@return string|number? icon Texture path or file ID.
+function WaypointTracker:GetIcon()
+    return private.icon
 end
 --#endregion
