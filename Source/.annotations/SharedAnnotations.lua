@@ -93,4 +93,51 @@ local UIButtonFitToTextBehaviorMixin = {}
 ---@param text string Button text.
 function UIButtonFitToTextBehaviorMixin:SetTextToFit(text) end
 
+--- `TreeNodeMixin` ([Blizzard object](https://www.townlong-yak.com/framexml/live/Blizzard_SharedXML/TreeListDataProvider.lua#16)). An element of `TreeDataProviderMixin`.
+---@class TreeNodeMixin
+local TreeNodeMixin = {}
+
+--- Get the data passed to `Insert`.
+---@return any
+function TreeNodeMixin:GetData() end
+
+--- Get the nesting level.
+---@return number # `1` for the top level.
+function TreeNodeMixin:GetDepth() end
+
+--- Get the parent node.
+---@return TreeNodeMixin? # The hidden root node for the top level.
+function TreeNodeMixin:GetParent() end
+
+--- Get the nested nodes, including collapsed ones.
+---@return TreeNodeMixin[]
+function TreeNodeMixin:GetNodes() end
+
+--- Add a nested node to the end.
+---@param data any
+---@return TreeNodeMixin
+function TreeNodeMixin:Insert(data) end
+
+--- Add a nested node at the position.
+---@param data any
+---@param insertIndex number
+---@return TreeNodeMixin
+function TreeNodeMixin:InsertNodeAtIndex(data, insertIndex) end
+
+--- Whether the nested nodes are hidden.
+---@return boolean? # `nil` until it's set for the first time: nodes are expanded by default.
+function TreeNodeMixin:IsCollapsed() end
+
+--- Hide or show the nested nodes.
+---@param collapsed boolean
+---@param affectChildren boolean? Whether to set the same state for all nested nodes. By default they keep their own.
+---@param skipInvalidate boolean? Whether to skip updating the list.
+function TreeNodeMixin:SetCollapsed(collapsed, affectChildren, skipInvalidate) end
+
+--- Switch the collapsed state.
+---@param affectChildren boolean? Whether to set the same state for all nested nodes. By default they keep their own.
+---@param skipInvalidate boolean? Whether to skip updating the list.
+---@return boolean # New collapsed state.
+function TreeNodeMixin:ToggleCollapsed(affectChildren, skipInvalidate) end
+
 --#endregion
